@@ -1,0 +1,4 @@
+# Old Wix pages point to the matching section of the new one-page site.
+/about    /#about    301
+/contact  /#contact  301
+/blank    /          301
