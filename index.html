@@ -185,17 +185,7 @@ h1 .h1-sub{display:block}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- Paths: hover swaps the background photo ---------- */
-.paths{position:relative;padding:0;min-height:600px;display:flex;align-items:center;overflow:hidden;background:var(--deep)}
-.paths-bg{position:absolute;inset:0;opacity:0;transition:opacity .8s ease, transform 6s ease;transform:scale(1.04);
-  background-size:cover;background-position:center}
-.paths-bg.active{opacity:1;transform:scale(1)}
-.paths-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,17,15,.92) 0%,rgba(21,17,15,.7) 45%,rgba(21,17,15,.35) 100%)}
-/* Photos: add these 5 files to /images. Until then, the warm tones below show. */
-.bg-buy  {background-image:url(images/path-buy.jpg),  linear-gradient(135deg,#3A2E27,#1B1512)}
-.bg-sell {background-image:url(images/path-sell.jpg), linear-gradient(135deg,#2F3433,#161312)}
-.bg-value{background-image:url(images/path-value.jpg),linear-gradient(135deg,#43352A,#1A1411)}
-.bg-meter{background-image:url(images/path-meter.jpg),linear-gradient(135deg,#2C2A33,#141215)}
-.bg-meet {background-image:url(images/charlotte-lee-headshot.jpg), linear-gradient(135deg,#3B2B2E,#171112);background-position:center 22%}
+.paths{position:relative;padding:0;background:var(--deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .paths .wrap{position:relative;z-index:1;width:100%;padding-top:100px;padding-bottom:100px}
 .paths h2{max-width:14em;margin-bottom:48px}
 .paths-list{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(239,231,220,.16);border-bottom:1px solid rgba(239,231,220,.16)}
@@ -264,7 +254,7 @@ details p{padding:0 4px 26px;color:var(--soft);font-size:.96rem}
 .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px}
 .contact-info p{color:var(--soft);margin-bottom:16px;font-size:.96rem}
 .contact-info a{color:var(--gold)}
-form{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:44px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-content:start;align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:44px}
 .field{display:flex;flex-direction:column;gap:8px}
 .field.full{grid-column:1/-1}
 label{font-size:.62rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
@@ -291,7 +281,7 @@ body > footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .ticker-track{animation:none;flex-wrap:wrap;white-space:normal}
-  h1 .rotate,.paths-bg,.path-title,.path-arrow,.path-desc{transition:none}
+  h1 .rotate,.path-title,.path-arrow,.path-desc{transition:none}
 }
 
 
@@ -332,9 +322,21 @@ body > footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86
 .rev-meta cite{font-style:normal;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
 .rev-meta span{font-size:.82rem;color:var(--soft)}
 
+
+.eyebrow .sep{color:var(--gold);margin:0 .9em}
+/* Why section with photo */
+.why-split{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:center}
+.why-photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
+.why-split .why-grid{grid-template-columns:1fr;gap:30px;margin-top:28px}
+.why-split .why-item{padding-top:26px;border-top:1px solid var(--line)}
+/* Contact photo */
+.contact-photo{width:100%;height:auto;max-width:190px;aspect-ratio:4/5;object-fit:cover;object-position:center 15%;border-radius:4px;border:1px solid var(--line);margin-bottom:34px}
+
 /* ---------- Mobile ---------- */
 @media(max-width:900px){
-  .hero-grid,.split,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-grid,.split,.about-grid,.contact-grid,.why-split{grid-template-columns:1fr}
+  .why-split{gap:36px}
+  .contact-photo{max-width:160px}
   .why-grid,.res-grid,.quotes{grid-template-columns:1fr}
   .nav-links{display:none;position:absolute;top:84px;left:0;right:0;background:var(--bg);
     flex-direction:column;padding:24px 28px;gap:20px;border-bottom:1px solid var(--line)}
@@ -385,7 +387,7 @@ body > footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Serving Alexandria, Arlington, Fairfax, Vienna &amp; Springfield</span>
+      <span class="eyebrow">Serving Northern Virginia<span class="sep" aria-hidden="true">|</span>Alexandria · Arlington · Fairfax · Vienna · Springfield</span>
       <h1>Your home is your biggest <em class="rotate" id="rotateWord">investment</em>.<span class="h1-sub">I help you treat it like one.</span></h1>
       <p class="lead">I'm Charlotte Lee, a Northern Virginia agent with over a decade of digital marketing and investment property experience. Whether you're buying, selling, or investing, you get a strategy built on real market data, not guesswork.</p>
       <div class="hero-ctas">
@@ -438,13 +440,8 @@ body > footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86
   </div>
 </div>
 
-<!-- ============================ PATHS (hover swaps the background photo) ============================ -->
+<!-- ============================ PATHS ============================ -->
 <section class="paths" aria-label="Where would you like to start?">
-  <div class="paths-bg bg-buy active" data-bg="0"></div>
-  <div class="paths-bg bg-sell" data-bg="1"></div>
-  <div class="paths-bg bg-value" data-bg="2"></div>
-  <div class="paths-bg bg-meter" data-bg="3"></div>
-  <div class="paths-bg bg-meet" data-bg="4"></div>
   <div class="wrap">
     <span class="eyebrow">Where would you like to start?</span>
     <ul class="paths-list" id="pathsList">
@@ -502,24 +499,27 @@ body > footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86
 
 <!-- ============================ WHY CHAR ============================ -->
 <section>
-  <div class="wrap">
+  <div class="wrap why-split">
+    <img class="why-photo" src="images/charlotte-lee-cafe.jpg" alt="Charlotte Lee working at an outdoor cafe table" width="900" height="1125" loading="lazy">
+    <div>
     <span class="eyebrow">The difference</span>
-    <h2>Why clients choose <em>Charlotte</em></h2>
-    <div class="why-grid">
-      <div class="why-item">
-        <span class="why-num">10+ years</span>
-        <h3>Digital marketing, applied to your home</h3>
-        <p>10+ years in digital marketing, including founding my own company. Your listing gets the same strategy businesses pay agencies for.</p>
-      </div>
-      <div class="why-item">
-        <span class="why-num">Since 2005</span>
-        <h3>Genuinely local</h3>
-        <p>McLean High School grad. I've lived in Vienna, Springfield, Annandale, Alexandria, Arlington, and DC. I don't look neighborhoods up. I've lived them.</p>
-      </div>
-      <div class="why-item">
-        <span class="why-num">Owner</span>
-        <h3>I invest here too</h3>
-        <p>I've bought, sold, and hold investment property in this market with my own money. My advice is the advice I follow myself.</p>
+      <h2>Why clients choose <em>Charlotte</em></h2>
+      <div class="why-grid">
+        <div class="why-item">
+          <span class="why-num">10+ years</span>
+          <h3>Digital marketing, applied to your home</h3>
+          <p>10+ years in digital marketing, including founding my own company. Your listing gets the same strategy businesses pay agencies for.</p>
+        </div>
+        <div class="why-item">
+          <span class="why-num">Since 2005</span>
+          <h3>Genuinely local</h3>
+          <p>McLean High School grad. I've lived in Vienna, Springfield, Annandale, Alexandria, Arlington, and DC. I don't look neighborhoods up. I've lived them.</p>
+        </div>
+        <div class="why-item">
+          <span class="why-num">Owner</span>
+          <h3>I invest here too</h3>
+          <p>I've bought, sold, and hold investment property in this market with my own money. My advice is the advice I follow myself.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -700,6 +700,7 @@ body > footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86
 <section class="contact" id="contact">
   <div class="wrap contact-grid">
     <div class="contact-info">
+      <img class="contact-photo" src="images/charlotte-lee-blazer.jpg" alt="Charlotte Lee, REALTOR, Corcoran McEnearney" width="800" height="1000" loading="lazy">
       <span class="eyebrow">Get in touch</span>
       <h2>Tell me where you're headed. I'll map the <em>route</em>.</h2>
       <p>Every engagement starts with a free, no-pressure consultation. You'll leave with a clear picture of your options, whether or not we work together.</p>
@@ -793,12 +794,11 @@ n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>n.classList.re
 function preselect(v){const s=document.getElementById('interest');
   for(const o of s.options){if(o.text.includes(v)){s.value=o.text;break}}}
 
-// Paths: hovering or focusing a link swaps the background photo
+// Paths: hovering or focusing a link highlights it
 (function(){
-  const links=document.querySelectorAll('#pathsList a'), bgs=document.querySelectorAll('.paths-bg');
+  const links=document.querySelectorAll('#pathsList a');
   function show(i){
     links.forEach(l=>l.classList.toggle('active',l.dataset.i==i));
-    bgs.forEach(b=>b.classList.toggle('active',b.dataset.bg==i));
   }
   links.forEach(l=>{
     l.addEventListener('mouseenter',()=>show(l.dataset.i));
