@@ -45,6 +45,7 @@
     {"@type": "City", "name": "McLean, VA"}
   ],
   "knowsLanguage": ["English", "Korean"],
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5", "bestRating": "5", "reviewCount": "14"},
   "memberOf": {"@type": "Organization", "name": "Corcoran McEnearney"},
   "hasCredential": {
     "@type": "EducationalOccupationalCredential",
@@ -81,7 +82,7 @@
     {"@type": "Question", "name": "Which Northern Virginia suburb is right for me?",
      "acceptedAnswer": {"@type": "Answer", "text": "Broadly: Arlington and Alexandria for walkability and Metro access; Vienna and Falls Church for top schools with a small-town feel; Springfield and Annandale for value; Loudoun and Prince William for space and newer builds."}},
     {"@type": "Question", "name": "Is now a good time to buy in Northern Virginia?",
-     "acceptedAnswer": {"@type": "Answer", "text": "For many buyers, late 2026 offers more leverage than they have had in years. Regional contract activity is down 5.5% year to date, inventory is rising, and fewer sellers are getting their full asking price. Well-priced homes still attract quick offers, so preparation still matters. You can refinance a rate later, but you can't refinance a purchase price."}}
+     "acceptedAnswer": {"@type": "Answer", "text": "For many buyers, late 2026 offers more leverage than they have had in years. Regional contract activity is down 6.1% year to date, inventory is rising, and fewer sellers are getting their full asking price. Well-priced homes still attract quick offers, so preparation still matters. You can refinance a rate later, but you can't refinance a purchase price."}}
   ]
 }
 </script>
@@ -279,7 +280,7 @@ form .btn{grid-column:1/-1;justify-self:start}
 .hp{position:absolute;left:-9999px}
 
 /* ---------- Footer ---------- */
-footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;color:var(--soft);background:var(--bg)}
+body > footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;color:var(--soft);background:var(--bg)}
 .foot-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:32px;align-items:center}
 .socials{display:flex;gap:22px;flex-wrap:wrap}
 .socials a{font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
@@ -291,6 +292,44 @@ footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;col
   .ticker-track{animation:none;flex-wrap:wrap;white-space:normal}
   h1 .rotate,.paths-bg,.path-title,.path-arrow,.path-desc{transition:none}
 }
+
+
+/* Market Meter area buttons */
+.mtabs{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 14px}
+.mtab{font-family:'Hanken Grotesk',sans-serif;font-size:.74rem;font-weight:500;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;transition:all .2s ease}
+.mtab:hover{border-color:var(--soft);color:var(--text)}
+.mtab[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.snap-val small{font-size:.78rem;color:var(--soft);font-weight:400}
+
+/* About: centered, circle photo */
+.about-wrap{max-width:760px;text-align:center}
+.about-wrap .headshot{width:200px;height:200px;border-radius:50%;object-fit:cover;margin:0 auto 34px;border:1px solid var(--gold);padding:5px;background:transparent}
+.about-wrap p{color:var(--soft);margin:0 auto 18px;max-width:40em;font-size:1rem}
+.about-wrap .btn{margin-top:14px}
+
+/* Reviews carousel: swipe or use the arrows */
+.rev-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px}
+.rev-head h2{margin-bottom:0}
+.rev-nav{display:flex;gap:10px;flex:none}
+.rev-btn{width:48px;height:48px;border-radius:999px;border:1px solid rgba(239,231,220,.3);background:transparent;color:var(--text);
+  font-size:1.05rem;cursor:pointer;transition:background .2s ease,color .2s ease}
+.rev-btn:hover{background:var(--text);color:var(--bg)}
+.rev-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rev-track:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.rev{flex:0 0 min(400px,84vw);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:4px;
+  padding:34px 32px;display:flex;flex-direction:column;gap:16px}
+.stars{color:var(--gold);letter-spacing:.2em;font-size:.85rem}
+.rev-text{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:1.2rem;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+.rev-text p+p{margin-top:.8em}
+.rev.open .rev-text{display:block;-webkit-line-clamp:unset}
+.rev-more{align-self:flex-start;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--text);
+  font-family:'Hanken Grotesk',sans-serif;font-size:.85rem;padding:2px 0;cursor:pointer}
+.rev-meta{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.rev-meta cite{font-style:normal;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.rev-meta span{font-size:.82rem;color:var(--soft)}
 
 /* ---------- Mobile ---------- */
 @media(max-width:900px){
@@ -307,6 +346,7 @@ footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;col
   form{grid-template-columns:1fr;padding:30px 22px}
   section{padding:72px 0}
   .hero{padding:72px 0 60px}
+  .rev-head{flex-direction:column;align-items:flex-start}
   .paths{min-height:0}
   .paths-list{grid-template-columns:1fr;border-bottom:0}
   .paths-list li{border-left:0;border-bottom:1px solid rgba(239,231,220,.16)}
@@ -354,16 +394,26 @@ footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;col
       <p class="hero-note">No pressure. Just a 20-minute conversation about your goals.</p>
     </div>
 
-    <!-- NoVA Market Meter. Updated weekly from the Corcoran McEnearney Weekly Meter (contracts)
-         and monthly from Price Matters (supply, sale time, price). -->
+    <!-- NoVA Market Meter. Weekly contracts: Corcoran McEnearney Weekly Meter.
+         Supply and pricing: monthly Price Matters. Alexandria shows first; the
+         buttons switch areas. Numbers live in METER_DATA near the bottom. -->
     <aside class="snapshot" id="market" aria-label="Northern Virginia market snapshot">
-      <h3>NoVA Market Meter · Week of Nov 29 to Dec 5</h3>
-      <div class="snap-row"><span class="snap-label">New contracts in Northern Virginia</span><span class="snap-val">164</span></div>
-      <div class="snap-row"><span class="snap-label">Vs. the same week last year</span><span class="snap-val">−15.5%</span></div>
-      <div class="snap-row"><span class="snap-label">Fairfax months of supply</span><span class="snap-val">2.8 mo</span></div>
-      <div class="snap-row"><span class="snap-label">Well-priced Fairfax homes sold in</span><span class="snap-val gold">16 days</span></div>
-      <div class="snap-row"><span class="snap-label">Overpriced Fairfax homes sold for</span><span class="snap-val gold">92% of list</span></div>
-      <p class="snap-src">Source: BrightMLS via Corcoran McEnearney · Weekly Meter and Price Matters, November 2026</p>
+      <h3>NoVA Market Meter</h3>
+      <div class="mtabs" role="group" aria-label="Choose an area">
+        <button type="button" class="mtab" data-area="alexandria" aria-pressed="true">Alexandria</button>
+        <button type="button" class="mtab" data-area="arlington" aria-pressed="false">Arlington &amp; Falls Church</button>
+        <button type="button" class="mtab" data-area="fairfax" aria-pressed="false">Fairfax</button>
+        <button type="button" class="mtab" data-area="loudoun" aria-pressed="false">Loudoun</button>
+        <button type="button" class="mtab" data-area="pw" aria-pressed="false">Prince William</button>
+      </div>
+      <div aria-live="polite">
+        <div class="snap-row"><span class="snap-label" id="mWeekLabel">New contracts in Northern Virginia, Dec 20 to 26</span><span class="snap-val" id="mWeek">97 <small>(−17.8%)</small></span></div>
+        <div class="snap-row"><span class="snap-label">Months of supply</span><span class="snap-val" id="mSupply">4.0 mo</span></div>
+        <div class="snap-row"><span class="snap-label">Sellers at or above list</span><span class="snap-val" id="mAtList">39.1%</span></div>
+        <div class="snap-row"><span class="snap-label">Well-priced homes sold in</span><span class="snap-val gold" id="mGood">12.5 days · 100.5%</span></div>
+        <div class="snap-row"><span class="snap-label">Overpriced homes sold in</span><span class="snap-val gold" id="mOver">53.7 days · 94.6%</span></div>
+      </div>
+      <p class="snap-src">Source: BrightMLS via Corcoran McEnearney · Contracts: Weekly Meter, Dec 20 to 26 · Supply and pricing: Price Matters, November 2026</p>
     </aside>
   </div>
 </section>
@@ -374,14 +424,14 @@ footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;col
     <span>ALEXANDRIA · 4.0 MO SUPPLY · WELL-PRICED HOMES SOLD IN 12.5 DAYS</span>
     <span>ARLINGTON &amp; FALLS CHURCH · 4.7 MO SUPPLY · NOW A BUYER'S MARKET</span>
     <span>FAIRFAX · 2.8 MO SUPPLY · 36.5% SOLD AT OR ABOVE LIST</span>
-    <span>LOUDOUN · 2.9 MO SUPPLY</span>
-    <span>PRINCE WILLIAM · THE ONLY JURISDICTION UP THIS WEEK</span>
+    <span>LOUDOUN · 2.9 MO SUPPLY · SMALLEST DROP IN CONTRACTS THIS WEEK</span>
+    <span>NOVA $1M+ CONTRACTS · UP DURING CHRISTMAS WEEK</span>
     <span>CONDOS · ABOVE 4 MO SUPPLY IN MOST OF NOVA</span>
     <span>ALEXANDRIA · 4.0 MO SUPPLY · WELL-PRICED HOMES SOLD IN 12.5 DAYS</span>
     <span>ARLINGTON &amp; FALLS CHURCH · 4.7 MO SUPPLY · NOW A BUYER'S MARKET</span>
     <span>FAIRFAX · 2.8 MO SUPPLY · 36.5% SOLD AT OR ABOVE LIST</span>
-    <span>LOUDOUN · 2.9 MO SUPPLY</span>
-    <span>PRINCE WILLIAM · THE ONLY JURISDICTION UP THIS WEEK</span>
+    <span>LOUDOUN · 2.9 MO SUPPLY · SMALLEST DROP IN CONTRACTS THIS WEEK</span>
+    <span>NOVA $1M+ CONTRACTS · UP DURING CHRISTMAS WEEK</span>
     <span>CONDOS · ABOVE 4 MO SUPPLY IN MOST OF NOVA</span>
   </div>
 </div>
@@ -396,7 +446,7 @@ footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;col
   <div class="wrap">
     <span class="eyebrow">Where would you like to start?</span>
     <ul class="paths-list" id="pathsList">
-      <li><a href="#buyers" class="active" data-i="0"><span><span class="path-title">Find your <em>next home</em></span><span class="path-desc">More choice and more leverage than buyers have had in years.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#buyers" class="active" data-i="0"><span><span class="path-title">Buy your <em>next home</em></span><span class="path-desc">More choice and more leverage than buyers have had in years.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
       <li><a href="#sellers" data-i="1"><span><span class="path-title">Sell for <em>top dollar</em></span><span class="path-desc">Pricing built on this month's data, marketing built like a product launch.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
       <li><a href="#contact" data-i="2" onclick="preselect('Selling')"><span><span class="path-title">What's your home <em>worth?</em></span><span class="path-desc">A real number from live MLS data, usually within a day.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
       <li><a href="#market" data-i="3"><span><span class="path-title">The <em>Market Meter</em></span><span class="path-desc">What sold this week, and what it means for your equity.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
@@ -405,8 +455,21 @@ footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;col
   </div>
 </section>
 
+<!-- ============================ ABOUT ============================ -->
+<section id="about">
+  <div class="wrap about-wrap">
+    <img class="headshot" src="images/charlotte-lee-circle.jpg" alt="Charlotte Lee, Northern Virginia real estate agent" width="200" height="200">
+    <span class="eyebrow">About Charlotte</span>
+    <h2>Local roots. A marketer's edge. Zero fear of the <em>hard stuff</em>.</h2>
+    <p>I grew up here. McLean High School, then years living in Vienna, Springfield, Annandale, Alexandria, Arlington, and DC. When I talk about a neighborhood, it's because I've lived down the street.</p>
+    <p>Before real estate: 10+ years in digital marketing, including founding my own company. That's the engine behind how I sell homes. Your listing gets treated like a product launch, and your search like the investment decision it is.</p>
+    <p>And I'm not afraid of the hard stuff. Tough negotiations, tricky inspections, a listing that needs a bolder plan: that's where I do my best work. I jump out of planes for fun. A multiple-offer deadline doesn't scare me.</p>
+    <a class="btn btn-primary" href="#contact">Let's talk about your goals</a>
+  </div>
+</section>
+
 <!-- ============================ BUYERS / SELLERS ============================ -->
-<section>
+<section class="why">
   <div class="wrap">
     <span class="eyebrow">How we work together</span>
     <h2>Buying or selling, make it a <em>smart move</em>.</h2>
@@ -424,8 +487,8 @@ footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;col
       <div class="card" id="sellers">
         <h3>Selling for top dollar</h3>
         <ul>
-          <li>Pricing built on this month's BrightMLS data. In Fairfax last month, well-priced homes sold in about 16 days at 101.5% of list.</li>
-          <li>Sellers who started too high waited 57 days and sold for about 92%. I'll help you avoid that gap.</li>
+          <li>Pricing built on this month's BrightMLS data. In Alexandria last month, well-priced homes sold in about 12.5 days at 100.5% of list.</li>
+          <li>Sellers who started too high waited about 54 days and sold for under 95%. I'll help you avoid that gap.</li>
           <li>Marketing-agency-grade promotion: photo, video, social, and targeted ads</li>
           <li>Prep and staging focused on return, not busywork</li>
         </ul>
@@ -436,10 +499,10 @@ footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;col
 </section>
 
 <!-- ============================ WHY CHAR ============================ -->
-<section class="why">
+<section>
   <div class="wrap">
     <span class="eyebrow">The difference</span>
-    <h2>Why clients choose <em>Char</em></h2>
+    <h2>Why clients choose <em>Charlotte</em></h2>
     <div class="why-grid">
       <div class="why-item">
         <span class="why-num">10+ years</span>
@@ -460,34 +523,112 @@ footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;col
   </div>
 </section>
 
-<!-- ============================ TESTIMONIALS ============================ -->
-<section id="reviews">
+<!-- ============================ TESTIMONIALS ============================
+     From the TestimonialTree export, newest first. To add one, copy an <article> block. -->
+<section id="reviews" class="why">
   <div class="wrap">
-    <span class="eyebrow">Client results</span>
-    <h2>What working with <em>Char</em> actually looks like</h2>
-    <div class="quotes">
-      <div class="quote">
-        <p>"In the competitive landscape of NoVA, she was able to help us craft an extremely competitive offer, beating 7 other offers on the same home... Her guidance and expertise enabled us to land our dream house."</p>
-        <cite>Chase E. &amp; Samantha M. · First-time buyers</cite>
+    <div class="rev-head">
+      <div>
+        <span class="eyebrow">Client results · 14 reviews, all five stars</span>
+        <h2>What working with <em>Charlotte</em> actually looks like</h2>
       </div>
-      <div class="quote">
-        <p>"From my very first conversation with Charlotte, I knew I could trust her to keep my best interests in mind... She also knows the Alexandria area and market very well."</p>
-        <cite>Nicole Parent · Buyer, Alexandria</cite>
+      <div class="rev-nav">
+        <button type="button" class="rev-btn" id="revPrev" aria-label="Previous reviews">←</button>
+        <button type="button" class="rev-btn" id="revNext" aria-label="Next reviews">→</button>
       </div>
-      <div class="quote">
-        <p>"She advocated for us, communicated clearly, and genuinely cared about helping us make the right decision. We would highly recommend Charlotte to anyone looking for an agent who truly cares."</p>
-        <cite>Scott, Regina &amp; Micah B. · Buyers</cite>
-      </div>
-      <div class="quote">
-        <p>"We were thinking it would take some time to find tenants for our properties, but she took charge and went beyond the call of duty... She is a STAR!"</p>
-        <cite>Preeti A. &amp; Hemani J. · Landlords</cite>
-      </div>
+    </div>
+    <div class="rev-track" id="revTrack" tabindex="0" aria-label="Client reviews, scroll sideways for more">
+      <article class="rev">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="rev-text"><p>I highly recommend Charlotte Lee to anyone looking to purchase or sell a home in Northern Virginia. Charlotte provided exceptional service throughout our purchase of a home in Old Town Alexandria, making the entire process seamless and enjoyable, particularly given that I was living overseas in Japan. Her professionalism, knowledge of the local market, responsiveness, and attention to detail were outstanding. Even while traveling internationally, Charlotte maintained regular communication and ensured members of her team were available locally to assist whenever needed. What truly sets Charlotte apart is her commitment to her clients, even after closing. When we identified an issue with the door locks at closing, she took the initiative to work closely with us and assisted in resolving the matter. She genuinely went above and beyond our expectations. Charlotte’s dedication, integrity, and personal approach made us feel valued and supported throughout the entire experience. It was an absolute pleasure working with her, and I would recommend her without hesitation to anyone seeking a knowledgeable, trustworthy, and dedicated real estate professional.</p></div>
+        <button class="rev-more" type="button" hidden>Read the full review</button>
+        <footer class="rev-meta"><cite>Todd S.</cite><span>Alexandria, VA · November 2026</span></footer>
+      </article>
+      <article class="rev">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="rev-text"><p>Charlotte&#x27;s virtual tours were extremely helpful and gave us the confidence to submit an offer with confidence. Thank you for your help with helping us find a place here in Northern Virginia!</p></div>
+        <button class="rev-more" type="button" hidden>Read the full review</button>
+        <footer class="rev-meta"><cite>Abhishek V.</cite><span>Falls Church, VA · September 2026</span></footer>
+      </article>
+      <article class="rev">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="rev-text"><p>Charlotte is a wonderful real estate agent to work with! She&#x27;s always available to help navigate any situation. I recommend her to anyone looking to find their dream home in northern Virginia. Can’t wait to work with her again.</p></div>
+        <button class="rev-more" type="button" hidden>Read the full review</button>
+        <footer class="rev-meta"><cite>Sean &amp; Jennifer S.</cite><span>Oakton, VA · August 2026</span></footer>
+      </article>
+      <article class="rev">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="rev-text"><p>Charlotte is an amazing real estate agent!  From Day 1, she went above and beyond. I cannot recommend her enough. Thank you Charlotte for your patience, kindness, and grace with me in navigating the home buying process.</p></div>
+        <button class="rev-more" type="button" hidden>Read the full review</button>
+        <footer class="rev-meta"><cite>Alexa R.</cite><span>Alexandria, VA · July 2026</span></footer>
+      </article>
+      <article class="rev">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="rev-text"><p>Charlotte truly went above and beyond throughout our home-buying experience. From the very beginning, she made sure we found exactly what we needed and never made us feel rushed or pressured. What stood out most was her dedication and commitment to us. When we couldn’t make appointments, Charlotte stepped in and handled things to keep the process moving. She made sure the home was properly inspected and paid close attention to details that gave us confidence and peace of mind. She also carefully reviewed the condominium documents to make sure we didn’t miss a thing.</p><p>Most importantly, we truly trusted Charlotte and always felt she was on our side every step of the way. She advocated for us, communicated clearly, and genuinely cared about helping us make the right decision. Her professionalism, her responsiveness, and her personal investment made all the difference. We are incredibly grateful for her hard work and would highly recommend Charlotte to anyone looking for a real estate agent who truly cares and delivers exceptional service.</p></div>
+        <button class="rev-more" type="button" hidden>Read the full review</button>
+        <footer class="rev-meta"><cite>Scott, Regina &amp; Micah B.</cite><span>Herndon, VA · May 2026</span></footer>
+      </article>
+      <article class="rev">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="rev-text"><p>Charlotte helped me and my husband purchase our first home. In the competitive landscape of NoVa, she was able to help us craft an extremely competitive offer, beating 7 other offers on the same home. In this environment, it wasn&#x27;t just the price that landed us the house, we had to consider contingencies, closing date, and numerous other factors in our offer. Her guidance and expertise enabled us to land our dream house. We also learned so much along the way, as she navigated us through all of the nuances of house hunting and purchasing. Both my husband and I were out of the area, and Charlotte was always willing to go see the houses on our behalf to take videos and give us insight on the various neighborhoods we looked in. I can&#x27;t thank her enough for all of her help to get us to this milestone accomplishment.</p></div>
+        <button class="rev-more" type="button" hidden>Read the full review</button>
+        <footer class="rev-meta"><cite>Chase E. &amp; Samantha M.</cite><span>Alexandria, VA · May 2026</span></footer>
+      </article>
+      <article class="rev">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="rev-text"><p>Charlotte is a true joy to work with! She was conducting showings of a unit I was interested in, and she could tell I fell in love with the place during my tour. It was the only unit I had seen that I could actually picture myself living in. Charlotte warned me it was in high demand with multiple applications already submitted, and gave me advice on ways to make my application more competitive. Not only did her advice work, landing me the lease, but she also went above and beyond throughout the entire leasing process, assisting me with various forms and reviewing the lease in full to ensure my rights as a renter were protected. Charlotte made an incredibly stressful and fast-paced process so much easier, and she did it all while carrying herself with the confidence and professionalism of a Realtor who knows her stuff, and with a genuine kindness that made her feel like an old friend. I cannot recommend her services enough!</p></div>
+        <button class="rev-more" type="button" hidden>Read the full review</button>
+        <footer class="rev-meta"><cite>Tyler Burrell</cite><span>Alexandria, VA · April 2026</span></footer>
+      </article>
+      <article class="rev">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="rev-text"><p>From my very first conversation with Charlotte, I knew I could trust her to keep my best interests in mind throughout the home buying process. She helped me figure out what I really wanted, and then we went out and got it! She also knows the Alexandria area and market very well and has connections and recommendations for all of the other services you may need throughout the buying process. Honestly, I can’t imagine having gone through this process with anyone else.</p></div>
+        <button class="rev-more" type="button" hidden>Read the full review</button>
+        <footer class="rev-meta"><cite>Nicole Parent</cite><span>Alexandria, VA · April 2026</span></footer>
+      </article>
+      <article class="rev">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="rev-text"><p>Charlotte was very reliable and knowledgeable realtor. It was clear that she was committed to bring the best outcome for us. She was very kind and respectful to us in professional manner. Charlotte was very quick to respond to our messages and emails. She never left our question unanswered. We quickly developed our trust in her and our search for home became less stressful. I appreciated her years of experiences with real estates in the area and her productivity using technology and knowledge.</p></div>
+        <button class="rev-more" type="button" hidden>Read the full review</button>
+        <footer class="rev-meta"><cite>Masako B</cite><span>Arlington, VA · January 2026</span></footer>
+      </article>
+      <article class="rev">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="rev-text"><p>Charlotte was outstanding in deftly and successfully guiding two rentals (in “low season”) for my sister and me. We were thinking it would take some time to find tenants for our respective properties, but she took charge and went beyond the call of duty to get the properties listed, even making herself available to oversee a repair at one of the places when we couldn’t make it, finding and vetting tenants and answering the many questions we had. Kudos to her and I would recommend her to anyone looking to sell, rent or purchase a place in NOVA. She is a STAR!</p></div>
+        <button class="rev-more" type="button" hidden>Read the full review</button>
+        <footer class="rev-meta"><cite>Preeti A &amp; Hemani J</cite><span>McLean, VA · January 2026</span></footer>
+      </article>
+      <article class="rev">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="rev-text"><p>Charlotte&#x27;s performance and level of service on our behalf was stellar. She was extremely helpful in zealously advocating for us with more than one landlord and was constantly in communication with us to ensure that we were kept up to date on new properties coming up for rent as well as on developments with properties that we had put in applications on. When we did end up getting accepted and then the rental almost fell through, it was Charlotte who argued passionately on our behalf with the landlord&#x27;s agent, and who single-handedly saved the deal from collapsing. I would recommend her to anyone wishing to rent in the NOVA/DC area, my wife and I were extremely impressed with Charlotte and will be eternally grateful to her for making our rental process smooth and easy as we simultaneously navigated the birth of our first child.</p></div>
+        <button class="rev-more" type="button" hidden>Read the full review</button>
+        <footer class="rev-meta"><cite>Philip &amp; Michele K.</cite><span>Alexandria, VA · August 2025</span></footer>
+      </article>
+      <article class="rev">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="rev-text"><p>Charlotte Lee was friendly, helpful, candid, prompt, and knowledgeable. She made sure to investigate every nook and cranny of every place we viewed to make sure there weren&#x27;t problems. Because we were only able to join via FaceTime (we don&#x27;t currently live in the area), her thoroughness was particularly appreciated.</p></div>
+        <button class="rev-more" type="button" hidden>Read the full review</button>
+        <footer class="rev-meta"><cite>Keith Z.</cite><span>Alexandria, VA · July 2025</span></footer>
+      </article>
+      <article class="rev">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="rev-text"><p>Charlotte was incredible! I truly could not have asked for a better agent/expert/advocate/therapist. She always went above and beyond and was extremely proactive in finding properties and scheduling tours. She was also extremely responsive, knowledgeable, and eventually knew what I was looking for better than I did. Charlotte refused to stop until she found me a home that not only fit my needs, but that made me happy and felt like a home, rather than just a place to live.</p></div>
+        <button class="rev-more" type="button" hidden>Read the full review</button>
+        <footer class="rev-meta"><cite>Abby Slater</cite><span>Arlington, VA · May 2025</span></footer>
+      </article>
+      <article class="rev">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+        <div class="rev-text"><p>We can&#x27;t thank you enough for going above and beyond for us. You really listened and understood what we were looking for and helped us find a wonderful neighborhood for our family. We look forward to working with you in the future as well!</p></div>
+        <button class="rev-more" type="button" hidden>Read the full review</button>
+        <footer class="rev-meta"><cite>Jackson Ard</cite><span>Alexandria, VA · May 2025</span></footer>
+      </article>
     </div>
   </div>
 </section>
 
+
 <!-- ============================ RESOURCES ============================ -->
-<section class="why">
+<section>
   <div class="wrap">
     <span class="eyebrow">Free resources</span>
     <h2>Start smart. No commitment required.</h2>
@@ -514,20 +655,6 @@ footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;col
   </div>
 </section>
 
-<!-- ============================ ABOUT ============================ -->
-<section id="about">
-  <div class="wrap about-grid">
-    <img class="headshot" src="images/charlotte-lee-headshot.jpg" alt="Charlotte Lee, Northern Virginia real estate agent">
-    <div class="about">
-      <span class="eyebrow">About Charlotte</span>
-      <h2>Local roots. A marketer's edge. Zero fear of the <em>hard stuff</em>.</h2>
-      <p>I grew up here. McLean High School, then years living in Vienna, Springfield, Annandale, Alexandria, Arlington, and DC. When I talk about a neighborhood, it's because I've lived down the street.</p>
-      <p>Before real estate: 10+ years in digital marketing, including founding my own company. That's the engine behind how I sell homes. Your listing gets treated like a product launch, and your search like the investment decision it is.</p>
-      <p>And I'm not afraid of the hard stuff. Tough negotiations, tricky inspections, a listing that needs a bolder plan: that's where I do my best work. I jump out of planes for fun. A multiple-offer deadline doesn't scare me.</p>
-      <a class="btn btn-primary" href="#contact">Let's talk about your goals</a>
-    </div>
-  </div>
-</section>
 
 <!-- ============================ FAQ ============================ -->
 <section id="faq" class="why">
@@ -561,7 +688,7 @@ footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;col
       </details>
       <details>
         <summary>Is now a good time to buy in Northern Virginia?</summary>
-        <p>For many buyers, late 2026 offers more leverage than they've had in years. Regional contract activity is down 5.5% year to date, inventory is rising, and fewer sellers are getting their full asking price. Well-priced homes still attract quick offers, so preparation still matters. And remember: you can refinance a rate later, but you can't refinance a purchase price.</p>
+        <p>For many buyers, late 2026 offers more leverage than they've had in years. Regional contract activity is down 6.1% year to date, inventory is rising, and fewer sellers are getting their full asking price. Well-priced homes still attract quick offers, so preparation still matters. And remember: you can refinance a rate later, but you can't refinance a purchase price.</p>
       </details>
     </div>
   </div>
@@ -674,6 +801,38 @@ function preselect(v){const s=document.getElementById('interest');
   links.forEach(l=>{
     l.addEventListener('mouseenter',()=>show(l.dataset.i));
     l.addEventListener('focus',()=>show(l.dataset.i));
+  });
+})();
+
+// Market Meter: switch areas
+const METER_DATA = {
+  alexandria:{week:'New contracts in Northern Virginia, Dec 20 to 26', weekVal:'97 <small>(−17.8%)</small>', supply:'4.0 mo', atList:'39.1%', good:'12.5 days · 100.5%', over:'53.7 days · 94.6%'},
+  arlington: {week:'New contracts in Northern Virginia, Dec 20 to 26', weekVal:'97 <small>(−17.8%)</small>', supply:'4.7 mo', atList:'33.1%', good:'20.5 days · 101.3%', over:'72.4 days · 93.5%'},
+  fairfax:   {week:'New contracts in Northern Virginia, Dec 20 to 26', weekVal:'97 <small>(−17.8%)</small>', supply:'2.8 mo', atList:'36.5%', good:'16.2 days · 101.5%', over:'57.3 days · 92.3%'},
+  loudoun:   {week:'New contracts in Loudoun, Dec 20 to 26', weekVal:'31 <small>(−13.9%)</small>', supply:'2.9 mo', atList:'33.2%', good:'21.8 days · 100.8%', over:'54.9 days · 94.2%'},
+  pw:        {week:'New contracts in Prince William, Dec 20 to 26', weekVal:'56 <small>(−23.3%)</small>', supply:'3.0 mo', atList:'40.8%', good:'21.8 days · 100.8%', over:'51.0 days · 95.6%'}
+};
+document.querySelectorAll('.mtab').forEach(b=>b.addEventListener('click',()=>{
+  const d=METER_DATA[b.dataset.area];
+  document.querySelectorAll('.mtab').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('mWeekLabel').textContent=d.week;
+  document.getElementById('mWeek').innerHTML=d.weekVal;
+  document.getElementById('mSupply').textContent=d.supply;
+  document.getElementById('mAtList').textContent=d.atList;
+  document.getElementById('mGood').textContent=d.good;
+  document.getElementById('mOver').textContent=d.over;
+}));
+
+// Reviews: arrows scroll the row; long reviews get a "read" button
+(function(){
+  const track=document.getElementById('revTrack');
+  const step=()=>{const c=track.querySelector('.rev');return c?c.offsetWidth+22:400};
+  document.getElementById('revPrev').addEventListener('click',()=>track.scrollBy({left:-step(),behavior:'smooth'}));
+  document.getElementById('revNext').addEventListener('click',()=>track.scrollBy({left:step(),behavior:'smooth'}));
+  track.querySelectorAll('.rev').forEach(card=>{
+    const t=card.querySelector('.rev-text'), btn=card.querySelector('.rev-more');
+    if(t.scrollHeight>t.clientHeight+4){btn.hidden=false;
+      btn.addEventListener('click',()=>{const open=card.classList.toggle('open');btn.textContent=open?'Show less':'Read the full review'});}
   });
 })();
 
