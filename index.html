@@ -183,7 +183,7 @@ h1 .h1-sub{display:block}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- Paths: hover swaps the background photo ---------- */
-.paths{position:relative;padding:0;min-height:680px;display:flex;align-items:center;overflow:hidden;background:var(--deep)}
+.paths{position:relative;padding:0;min-height:600px;display:flex;align-items:center;overflow:hidden;background:var(--deep)}
 .paths-bg{position:absolute;inset:0;opacity:0;transition:opacity .8s ease, transform 6s ease;transform:scale(1.04);
   background-size:cover;background-position:center}
 .paths-bg.active{opacity:1;transform:scale(1)}
@@ -193,21 +193,23 @@ h1 .h1-sub{display:block}
 .bg-sell {background-image:url(images/path-sell.jpg), linear-gradient(135deg,#2F3433,#161312)}
 .bg-value{background-image:url(images/path-value.jpg),linear-gradient(135deg,#43352A,#1A1411)}
 .bg-meter{background-image:url(images/path-meter.jpg),linear-gradient(135deg,#2C2A33,#141215)}
-.bg-meet {background-image:url(images/path-meet.jpg), linear-gradient(135deg,#3B2B2E,#171112)}
-.paths .wrap{position:relative;z-index:1;width:100%;padding-top:90px;padding-bottom:90px}
-.paths-list{list-style:none;max-width:860px;border-top:1px solid rgba(239,231,220,.16)}
-.paths-list li{border-bottom:1px solid rgba(239,231,220,.16)}
-.paths-list a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:22px 0}
-.path-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.05;
+.bg-meet {background-image:url(images/charlotte-lee-headshot.jpg), linear-gradient(135deg,#3B2B2E,#171112);background-position:center 22%}
+.paths .wrap{position:relative;z-index:1;width:100%;padding-top:100px;padding-bottom:100px}
+.paths h2{max-width:14em;margin-bottom:48px}
+.paths-list{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(239,231,220,.16);border-bottom:1px solid rgba(239,231,220,.16)}
+.paths-list li{border-left:1px solid rgba(239,231,220,.16)}
+.paths-list li:first-child{border-left:0}
+.paths-list a{display:flex;flex-direction:column;justify-content:space-between;gap:32px;height:100%;min-height:320px;padding:30px 26px}
+.path-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(1.7rem,2.5vw,2.4rem);line-height:1.08;
   color:rgba(239,231,220,.55);transition:color .3s ease, transform .4s ease;display:block}
 .path-title em{font-style:italic}
-.path-desc{display:block;font-size:.88rem;color:var(--soft);margin-top:6px;max-height:0;opacity:0;overflow:hidden;
+.path-desc{display:block;font-size:.86rem;line-height:1.55;color:var(--soft);margin-top:12px;max-height:0;opacity:0;overflow:hidden;
   transition:max-height .4s ease,opacity .4s ease}
 .path-arrow{width:46px;height:46px;border-radius:999px;border:1px solid rgba(239,231,220,.3);display:flex;
   align-items:center;justify-content:center;color:var(--text);transition:background .3s ease,border-color .3s ease,transform .4s ease}
-.paths-list a.active .path-title{color:var(--text);transform:translateX(10px)}
+.paths-list a.active .path-title{color:var(--text);transform:translateY(-6px)}
 .paths-list a.active .path-title em{color:var(--gold)}
-.paths-list a.active .path-desc{max-height:3em;opacity:1}
+.paths-list a.active .path-desc{max-height:7em;opacity:1}
 .paths-list a.active .path-arrow{background:var(--text);color:var(--bg);border-color:var(--text);transform:rotate(-45deg)}
 
 /* ---------- Split ---------- */
@@ -306,7 +308,12 @@ footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;col
   section{padding:72px 0}
   .hero{padding:72px 0 60px}
   .paths{min-height:0}
-  .path-desc{max-height:3em;opacity:1}
+  .paths-list{grid-template-columns:1fr;border-bottom:0}
+  .paths-list li{border-left:0;border-bottom:1px solid rgba(239,231,220,.16)}
+  .paths-list a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;min-height:0;padding:22px 0}
+  .path-title{font-size:2rem}
+  .path-desc{max-height:4em;opacity:1}
+  .paths-list a.active .path-title{transform:none}
 }
 </style>
 </head>
@@ -389,11 +396,11 @@ footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;col
   <div class="wrap">
     <span class="eyebrow">Where would you like to start?</span>
     <ul class="paths-list" id="pathsList">
-      <li><a href="#buyers" class="active" data-i="0"><span><span class="path-title">Buy with <em>Char</em></span><span class="path-desc">More choice and more leverage than buyers have had in years.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#sellers" data-i="1"><span><span class="path-title">List with <em>Char</em></span><span class="path-desc">Pricing built on this month's data, marketing built like a product launch.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#contact" data-i="2" onclick="preselect('Selling')"><span><span class="path-title">Home <em>valuation</em></span><span class="path-desc">A real number from live MLS data, usually within a day.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#market" data-i="3"><span><span class="path-title">The NoVA <em>Market Meter</em></span><span class="path-desc">What sold this week, and what it means for your equity.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="#about" data-i="4"><span><span class="path-title">Meet <em>Char</em></span><span class="path-desc">Grew up here, invests here, and isn't afraid of the hard stuff.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#buyers" class="active" data-i="0"><span><span class="path-title">Find your <em>next home</em></span><span class="path-desc">More choice and more leverage than buyers have had in years.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#sellers" data-i="1"><span><span class="path-title">Sell for <em>top dollar</em></span><span class="path-desc">Pricing built on this month's data, marketing built like a product launch.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#contact" data-i="2" onclick="preselect('Selling')"><span><span class="path-title">What's your home <em>worth?</em></span><span class="path-desc">A real number from live MLS data, usually within a day.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#market" data-i="3"><span><span class="path-title">The <em>Market Meter</em></span><span class="path-desc">What sold this week, and what it means for your equity.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
+      <li><a href="#about" data-i="4"><span><span class="path-title">Meet your <em>agent</em></span><span class="path-desc">Grew up here, invests here, and isn't afraid of the hard stuff.</span></span><span class="path-arrow" aria-hidden="true">→</span></a></li>
     </ul>
   </div>
 </section>
@@ -402,7 +409,7 @@ footer{padding:64px 0 44px;border-top:1px solid var(--line);font-size:.86rem;col
 <section>
   <div class="wrap">
     <span class="eyebrow">How we work together</span>
-    <h2>Two paths. One goal: the best <em>financial outcome</em>.</h2>
+    <h2>Buying or selling, make it a <em>smart move</em>.</h2>
     <div class="split">
       <div class="card" id="buyers">
         <h3>Buying in Northern Virginia</h3>
